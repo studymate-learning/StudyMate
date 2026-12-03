@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#2563eb">
+  <title>StudyMate | Smart Study Assistant</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#" aria-label="StudyMate">
+        <span class="brand-mark">S</span>
+        <span><b>StudyMate</b><small>Your Smart Study Companion</small></span>
+      </a>
+
+      <div class="nav-label">MAIN MENU</div>
+      <nav class="nav">
+        <button class="nav-link active" data-view="dashboard"><span>▦</span> Dashboard</button>
+        <button class="nav-link" data-view="tasks"><span>☑</span> My Tasks <em id="navTaskCount">0</em></button>
+        <button class="nav-link" data-view="schedule"><span>▣</span> Schedule & Exams</button>
+        <button class="nav-link" data-view="focus"><span>◷</span> Focus Timer</button>
+        <button class="nav-link" data-view="progress"><span>▥</span> Progress Report</button>
+      </nav>
+
+      <div class="sidebar-bottom">
+        <div class="tip-card">
+          <span class="tip-icon">✦</span>
+          <b>One Step Every Day</b>
+          <p>Small steps lead to big results.</p>
+        </div>
+        <button class="nav-link" id="themeToggle"><span>◐</span> Toggle Theme</button>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <button class="icon-btn menu-toggle" id="menuToggle" aria-label="Open menu">☰</button>
+        <div class="breadcrumb">Study Space <span>/</span> <b id="pageName">Dashboard</b></div>
+        <div class="top-actions">
+          <span class="today-chip" id="todayLabel"></span>
+          <div class="avatar">S</div>
+        </div>
+      </header>
+
+      <section class="view active" id="view-dashboard">
+        <div class="welcome-row">
+          <div>
+            <p class="eyebrow">YOUR PERSONAL SPACE</p>
+            <h1>Hello! Ready to make progress today? 👋</h1>
+            <p class="muted">Organize your study plan and move closer to your goals, one step at a time.</p>
+          </div>
+          <button class="primary-btn" data-open-task>＋ Add Task</button>
+        </div>
+
+        <div class="stats-grid">
+          <article class="stat-card"><div class="stat-icon blue">☑</div><span>Total Tasks</span><strong id="statTotal">0</strong><small>Tasks added</small></article>
+          <article class="stat-card"><div class="stat-icon green">✓</div><span>Completed</span><strong id="statDone">0</strong><small>Tasks completed</small></article>
+          <article class="stat-card"><div class="stat-icon orange">◷</div><span>Focus Sessions</span><strong id="statSessions">0</strong><small>Sessions completed</small></article>
+          <article class="stat-card"><div class="stat-icon purple">◎</div><span>Progress</span><strong id="statPercent">0%</strong><small>Of all tasks</small></article>
+        </div>
+
+        <div class="dashboard-grid">
+          <article class="panel task-panel">
+            <div class="panel-heading"><div><h2>Upcoming Tasks</h2><p>Tasks that need your attention</p></div><button class="text-btn" data-go="tasks">View All →</button></div>
+            <div id="dashboardTasks" class="task-list"></div>
+          </article>
+          <article class="panel">
+            <div class="panel-heading"><div><h2>Task Progress</h2><p>Your overall study progress</p></div></div>
+            <div class="progress-ring-wrap"><div class="progress-ring" id="progressRing"><div><strong id="ringPercent">0%</strong><small>Completed</small></div></div></div>
+            <div class="legend"><span><i class="dot done-dot"></i> Done</span><span><i class="dot todo-dot"></i> Remaining</span></div>
+          </article>
+          <article class="panel upcoming-panel">
+            <div class="panel-heading"><div><h2>Upcoming Events</h2><p>Exams and activities</p></div><button class="text-btn" data-go="schedule">View All →</button></div>
+            <div id="dashboardEvents" class="event-list"></div>
+          </article>
+          <article class="panel quote-panel">
+            <div class="quote-mark">“</div>
+            <h2>Focus on the journey, not just the destination.</h2>
+            <p>Every study session is a chance to improve. You do not have to be perfect; just keep going.</p>
+            <button class="soft-btn" data-go="focus">Start a Focus Session</button>
+          </article>
+        </div>
+      </section>
+
+      <section class="view" id="view-tasks">
+        <div class="page-heading"><div><p class="eyebrow">TIME MANAGEMENT</p><h1>My Tasks</h1><p class="muted">Add tasks, set priorities, and get them done.</p></div><button class="primary-btn" data-open-task>＋ New Task</button></div>
+        <div class="toolbar">
+          <input id="taskSearch" class="search-input" type="search" placeholder="Search tasks...">
+          <select id="taskFilter" class="select-input"><option value="all">All Tasks</option><option value="active">Active</option><option value="done">Done</option></select>
+        </div>
+        <div id="allTasks" class="task-list full-task-list"></div>
+      </section>
+
+      <section class="view" id="view-schedule">
+        <div class="page-heading"><div><p class="eyebrow">PLANNING</p><h1>Schedule & Exams</h1><p class="muted">Keep track of important school events.</p></div><button class="primary-btn" id="openEventModal">＋ Add Event</button></div>
+        <div class="panel">
+          <div class="panel-heading"><div><h2>Event List</h2><p>Exams, classes, and reminders</p></div></div>
+          <div id="allEvents" class="event-list"></div>
+        </div>
+      </section>
+
+      <section class="view" id="view-focus">
+        <div class="page-heading"><div><p class="eyebrow">QUALITY TIME</p><h1>Focus Timer</h1><p class="muted">Set aside a short block of time just for studying.</p></div></div>
+        <div class="focus-layout">
+          <article class="panel timer-panel">
+            <div class="timer-tabs"><button class="timer-tab active" data-minutes="25" data-mode="Focus">Focus</button><button class="timer-tab" data-minutes="5" data-mode="Short Break">Short Break</button><button class="timer-tab" data-minutes="15" data-mode="Long Break">Long Break</button></div>
+            <p class="muted" id="timerMode">Focus Time</p>
+            <div class="timer-circle"><div><strong id="timerDisplay">25:00</strong><span>MIN : SEC</span></div></div>
+            <div class="timer-controls"><button class="primary-btn" id="timerStart">Start</button><button class="secondary-btn" id="timerReset">Reset</button></div>
+            <p class="session-note" id="sessionNote">Take a short break after each focus session.</p>
+          </article>
+          <article class="panel focus-info"><div class="stat-icon purple">✦</div><h2>The Pomodoro Technique</h2><p>Study with focus for 25 minutes, then take a 5-minute break. This cycle can help manage your energy and attention.</p><div class="focus-count"><strong id="focusSessionCount">0</strong><span>Focus sessions completed</span></div></article>
+        </div>
+      </section>
+
+      <section class="view" id="view-progress">
+        <div class="page-heading"><div><p class="eyebrow">YOUR PROGRESS</p><h1>Progress Report</h1><p class="muted">Review your progress to plan your next step.</p></div></div>
+        <div class="stats-grid">
+          <article class="stat-card"><div class="stat-icon blue">☑</div><span>Total Tasks</span><strong id="reportTotal">0</strong><small>Added to your planner</small></article>
+          <article class="stat-card"><div class="stat-icon green">✓</div><span>Completed</span><strong id="reportDone">0</strong><small>Successfully completed</small></article>
+          <article class="stat-card"><div class="stat-icon orange">◷</div><span>Focus Sessions</span><strong id="reportSessions">0</strong><small>Completed sessions</small></article>
+          <article class="stat-card"><div class="stat-icon purple">◎</div><span>Completion Rate</span><strong id="reportPercent">0%</strong><small>Of all tasks</small></article>
+        </div>
+        <article class="panel chart-panel"><div class="panel-heading"><div><h2>Task Status</h2><p>Completed vs. remaining tasks</p></div></div><div class="chart-wrap"><canvas id="taskChart" aria-label="Task Status Chart"></canvas></div></article>
+      </section>
+      <footer class="footer">Made with <span>♥</span> for better learning · StudyMate</footer>
+    </main>
+  </div>
+
+  <div class="modal-backdrop" id="taskModal">
+    <form class="modal" id="taskForm">
+      <div class="modal-heading"><div><h2 id="taskModalTitle">Add a New Task</h2><p>Enter the task details.</p></div><button type="button" class="close-btn" data-close-modal>×</button></div>
+      <label>Task Title<input name="title" required maxlength="80" placeholder="e.g. Complete math exercises"></label>
+      <div class="form-row"><label>Subject<input name="subject" required maxlength="40" placeholder="e.g. Math"></label><label>Due Date<input name="due" type="date" required></label></div>
+      <label>Priority<select name="priority"><option value="medium">Medium</option><option value="high">High</option><option value="low">Low</option></select></label>
+      <div class="modal-actions"><button type="button" class="secondary-btn" data-close-modal>Cancel</button><button class="primary-btn" type="submit">Save Task</button></div>
+    </form>
+  </div>
+
+  <div class="modal-backdrop" id="eventModal">
+    <form class="modal" id="eventForm">
+      <div class="modal-heading"><div><h2>Add Event</h2><p>Add an exam or an important activity.</p></div><button type="button" class="close-btn" data-close-modal>×</button></div>
+      <label>Event Title<input name="title" required maxlength="80" placeholder="e.g. Science exam"></label>
+      <div class="form-row"><label>Event Type<select name="type"><option>Exam</option><option>Class</option><option>Reminder</option></select></label><label>Date<input name="date" type="date" required></label></div>
+      <div class="modal-actions"><button type="button" class="secondary-btn" data-close-modal>Cancel</button><button class="primary-btn" type="submit">Save Event</button></div>
+    </form>
+  </div>
+  <div class="toast" id="toast" role="status"></div>
+  <script src="script.js"></script>
+</body>
+</html>
